@@ -1,0 +1,539 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Test Clinic | Expert Medical Care by Dr. Test in Ahmedabad</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Plus+Jakarta+Sans:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary: #0052CC;
+            --primary-dark: #0747A6;
+            --secondary: #2563eb;
+            --accent: #00B8D9;
+            --text-dark: #172B4D;
+            --text-light: #6B778C;
+            --bg-light: #F4F5F7;
+            --white: #ffffff;
+            --border: #DFE1E6;
+            --shadow: 0 10px 30px rgba(0, 82, 204, 0.08);
+            --radius: 12px;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            background-color: var(--white);
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-weight: 700;
+        }
+
+        a {
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* Header */
+        header {
+            height: 80px;
+            display: flex;
+            align-items: center;
+            background: rgba(255, 255, 255, 0.95);
+            backdrop-filter: blur(10px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid var(--border);
+        }
+
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .logo {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 24px;
+            font-weight: 800;
+            color: var(--primary);
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .logo-icon {
+            width: 32px;
+            height: 32px;
+            background: var(--primary);
+            border-radius: 8px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 32px;
+        }
+
+        .nav-links a {
+            color: var(--text-dark);
+            font-weight: 500;
+            font-size: 15px;
+        }
+
+        .nav-links a:hover {
+            color: var(--primary);
+        }
+
+        .header-cta {
+            background: var(--primary);
+            color: var(--white);
+            padding: 12px 24px;
+            border-radius: var(--radius);
+            font-weight: 600;
+            font-size: 14px;
+        }
+
+        .header-cta:hover {
+            background: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+
+        /* Hero Section */
+        .hero {
+            padding: 100px 0 80px;
+            background: radial-gradient(circle at top right, #f0f7ff 0%, #ffffff 50%);
+            display: flex;
+            align-items: center;
+        }
+
+        .hero-grid {
+            display: grid;
+            grid-template-columns: 1.2fr 0.8fr;
+            gap: 60px;
+            align-items: center;
+        }
+
+        .hero-content h1 {
+            font-size: 56px;
+            line-height: 1.1;
+            margin-bottom: 24px;
+            color: var(--text-dark);
+        }
+
+        .hero-content p {
+            font-size: 18px;
+            color: var(--text-light);
+            margin-bottom: 32px;
+            max-width: 500px;
+        }
+
+        .rating-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+            background: #fff9e6;
+            padding: 8px 16px;
+            border-radius: 100px;
+            margin-bottom: 20px;
+            border: 1px solid #ffeeba;
+        }
+
+        .stars { color: #FFAB00; font-weight: bold; }
+
+        .hero-image {
+            height: 500px;
+            background: #e0ebff;
+            border-radius: 40px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .hero-image::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 10%;
+            right: 10%;
+            height: 80%;
+            background: #cbdcfd;
+            border-radius: 20px 20px 0 0;
+        }
+
+        /* Services */
+        .section-padding {
+            padding: 100px 0;
+        }
+
+        .section-title {
+            text-align: center;
+            margin-bottom: 60px;
+        }
+
+        .section-title h2 {
+            font-size: 36px;
+            margin-bottom: 16px;
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 30px;
+        }
+
+        .service-card {
+            padding: 40px;
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            transition: all 0.3s ease;
+        }
+
+        .service-card:hover {
+            border-color: var(--primary);
+            box-shadow: var(--shadow);
+            transform: translateY(-5px);
+        }
+
+        .service-icon {
+            width: 50px;
+            height: 50px;
+            background: #E3F2FD;
+            border-radius: 12px;
+            margin-bottom: 24px;
+        }
+
+        /* Dr. Info Section */
+        .about-section {
+            background: var(--bg-light);
+            border-radius: 40px;
+            padding: 80px;
+        }
+
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 80px;
+            align-items: center;
+        }
+
+        .about-image {
+            width: 100%;
+            height: 450px;
+            background: #d1d5db;
+            border-radius: var(--radius);
+        }
+
+        /* Timings & Reviews */
+        .info-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+
+        .info-card {
+            background: var(--white);
+            padding: 40px;
+            border-radius: var(--radius);
+            box-shadow: var(--shadow);
+        }
+
+        .timing-list {
+            list-style: none;
+            margin-top: 20px;
+        }
+
+        .timing-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid var(--bg-light);
+        }
+
+        .review-card {
+            background: var(--bg-light);
+            padding: 24px;
+            border-radius: var(--radius);
+            margin-bottom: 16px;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--text-dark);
+            color: var(--white);
+            padding: 80px 0 40px;
+        }
+
+        .footer-grid {
+            display: grid;
+            grid-template-columns: 1.5fr 1fr 1fr 1fr;
+            gap: 40px;
+            margin-bottom: 60px;
+        }
+
+        .footer-logo {
+            color: var(--white);
+            font-size: 24px;
+            font-weight: 700;
+            margin-bottom: 20px;
+            display: block;
+        }
+
+        .footer-links h4 {
+            margin-bottom: 24px;
+            font-size: 18px;
+        }
+
+        .footer-links ul {
+            list-style: none;
+        }
+
+        .footer-links li {
+            margin-bottom: 12px;
+        }
+
+        .footer-links a {
+            color: #A5ADBA;
+        }
+
+        .footer-links a:hover {
+            color: var(--white);
+        }
+
+        .copyright {
+            padding-top: 40px;
+            border-top: 1px solid #42526E;
+            text-align: center;
+            color: #A5ADBA;
+            font-size: 14px;
+        }
+
+        /* Responsive */
+        @media (max-width: 992px) {
+            .hero-grid, .services-grid, .about-grid, .info-row {
+                grid-template-columns: 1fr;
+            }
+            .hero-content h1 { font-size: 40px; }
+            .nav-links { display: none; }
+            .hero-image { order: -1; height: 350px; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="container">
+            <nav>
+                <a href="#" class="logo">
+                    <div class="logo-icon"></div>
+                    Test Clinic
+                </a>
+                <div class="nav-links">
+                    <a href="#services">Services</a>
+                    <a href="#about">About Dr. Test</a>
+                    <a href="#timings">Timings</a>
+                    <a href="#reviews">Reviews</a>
+                    <a href="#contact">Contact</a>
+                </div>
+                <a href="#contact" class="header-cta">Book Appointment</a>
+            </nav>
+        </div>
+    </header>
+
+    <section class="hero">
+        <div class="container">
+            <div class="hero-grid">
+                <div class="hero-content">
+                    <div class="rating-badge">
+                        <span class="stars">★★★★★ 4.5</span>
+                        <span>120 Google Reviews</span>
+                    </div>
+                    <h1>Your Health is Our Highest Priority.</h1>
+                    <p>Experience world-class healthcare at Test Clinic. Led by Dr. Test, we provide comprehensive medical services for families in Ahmedabad with a focus on precision and compassion.</p>
+                    <div style="display: flex; gap: 16px;">
+                        <a href="#contact" class="header-cta" style="padding: 16px 32px;">Start Consultation</a>
+                        <a href="#services" style="padding: 16px 32px; color: var(--primary); font-weight: 600;">View Services →</a>
+                    </div>
+                </div>
+                <div class="hero-image">
+                    <!-- Placeholder for Dr. Test Image -->
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="services" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>Our Specialisations</h2>
+                <p>Providing a wide range of medical services with state-of-the-art facilities.</p>
+            </div>
+            <div class="services-grid">
+                <div class="service-card">
+                    <div class="service-icon"></div>
+                    <h3>General Medicine</h3>
+                    <p>Comprehensive health check-ups and treatment for common ailments and chronic conditions.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: #E6FFFA;"></div>
+                    <h3>Diagnostic Testing</h3>
+                    <p>Advanced in-house diagnostic services for quick and accurate medical reports.</p>
+                </div>
+                <div class="service-card">
+                    <div class="service-icon" style="background: #FFF5F5;"></div>
+                    <h3>Preventive Care</h3>
+                    <p>Dedicated wellness programs designed to maintain long-term health and prevent diseases.</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="about" class="container">
+        <div class="about-section">
+            <div class="about-grid">
+                <div class="about-image">
+                    <!-- Placeholder for Clinical Environment Image -->
+                </div>
+                <div class="about-content">
+                    <h2 style="font-size: 32px; margin-bottom: 24px;">Meet Dr. Test</h2>
+                    <p style="margin-bottom: 20px;">With over 15 years of medical excellence, Dr. Test has been at the forefront of providing quality healthcare in Ahmedabad. Our clinic is built on the foundation of trust, ethics, and patient-centric care.</p>
+                    <p style="margin-bottom: 30px;">Every patient receives personalized attention and a tailored treatment plan designed to ensure the best possible outcomes.</p>
+                    <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 20px;">
+                        <div>
+                            <h4 style="color: var(--primary);">120+</h4>
+                            <p style="font-size: 14px; color: var(--text-light);">Happy Reviews</p>
+                        </div>
+                        <div>
+                            <h4 style="color: var(--primary);">15+</h4>
+                            <p style="font-size: 14px; color: var(--text-light);">Years Experience</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section class="section-padding">
+        <div class="container">
+            <div class="info-row">
+                <div id="timings" class="info-card">
+                    <h3>Clinic Timings</h3>
+                    <div class="timing-list">
+                        <div class="timing-item"><span>Monday - Friday</span> <strong>09:00 AM - 08:00 PM</strong></div>
+                        <div class="timing-item"><span>Saturday</span> <strong>09:00 AM - 05:00 PM</strong></div>
+                        <div class="timing-item"><span>Sunday</span> <strong style="color: #FF5630;">Closed</strong></div>
+                    </div>
+                    <div style="margin-top: 30px; padding: 20px; background: #f0f7ff; border-radius: 8px;">
+                        <p style="font-size: 14px;"><strong>Note:</strong> Emergency consultations are available on call for existing patients.</p>
+                    </div>
+                </div>
+                <div id="reviews" class="info-card">
+                    <h3>Patient Feedback</h3>
+                    <div class="review-card">
+                        <div class="stars">★★★★★</div>
+                        <p style="font-style: italic; margin: 10px 0;">"Dr. Test is extremely patient and explains the diagnosis clearly. The best clinic in Ahmedabad for family care."</p>
+                        <strong>- Rajesh Kumar</strong>
+                    </div>
+                    <div class="review-card" style="margin-bottom: 0;">
+                        <div class="stars">★★★★★</div>
+                        <p style="font-style: italic; margin: 10px 0;">"Very clean clinic and professional staff. I highly recommend Dr. Test for any general health concerns."</p>
+                        <strong>- Priya Shah</strong>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <section id="contact" class="section-padding" style="background: #091E42; color: white;">
+        <div class="container">
+            <div class="about-grid">
+                <div>
+                    <h2 style="font-size: 36px; margin-bottom: 24px;">Visit Our Clinic</h2>
+                    <p style="color: #A5ADBA; margin-bottom: 40px;">Located in the heart of Ahmedabad, we are easily accessible by public and private transport.</p>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h4>Address</h4>
+                        <p style="color: #A5ADBA;">Ahmedabad, Gujarat, India</p>
+                    </div>
+                    
+                    <div style="margin-bottom: 24px;">
+                        <h4>Contact</h4>
+                        <p style="color: #A5ADBA;">Available via Call or WhatsApp</p>
+                    </div>
+                </div>
+                <div style="background: white; padding: 40px; border-radius: var(--radius); color: var(--text-dark);">
+                    <h3 style="margin-bottom: 24px;">Request a Callback</h3>
+                    <form onsubmit="return false;">
+                        <input type="text" placeholder="Your Name" style="width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 6px;">
+                        <input type="tel" placeholder="Phone Number" style="width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 6px;">
+                        <select style="width: 100%; padding: 12px; margin-bottom: 16px; border: 1px solid var(--border); border-radius: 6px;">
+                            <option>Select Service</option>
+                            <option>General Consultation</option>
+                            <option>Diagnostic Test</option>
+                        </select>
+                        <button type="submit" style="width: 100%; padding: 14px; background: var(--primary); color: white; border: none; border-radius: 6px; font-weight: 600; cursor: pointer;">Book Appointment Now</button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <div class="container">
+            <div class="footer-grid">
+                <div>
+                    <span class="footer-logo">Test Clinic</span>
+                    <p style="color: #A5ADBA;">Providing quality medical healthcare with modern facilities and expert care in the heart of Ahmedabad.</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Navigation</h4>
+                    <ul>
+                        <li><a href="#">Home</a></li>
+                        <li><a href="#services">Services</a></li>
+                        <li><a href="#about">About</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Support</h4>
+                    <ul>
+                        <li><a href="#">Bookings</a></li>
+                        <li><a href="#">Privacy Policy</a></li>
+                        <li><a href="#">Terms of Use</a></li>
+                    </ul>
+                </div>
+                <div class="footer-links">
+                    <h4>Connect</h4>
+                    <div style="display: flex; gap: 12px;">
+                        <div style="width: 32px; height: 32px; background: #42526E; border-radius: 50%;"></div>
+                        <div style="width: 32px; height: 32px; background: #42526E; border-radius: 50%;"></div>
+                        <div style="width: 32px; height: 32px; background: #42526E; border-radius: 50%;"></div>
+                    </div>
+                </div>
+            </div>
+            <div class="copyright">
+                &copy; 2023 Test Clinic Ahmedabad. All rights reserved. Managed by Dr. Test.
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
