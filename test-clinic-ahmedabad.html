@@ -3,25 +3,25 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Test Clinic | Professional Healthcare in Ahmedabad</title>
+    <title>Test Clinic | Expert Medical Care in Ahmedabad</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
     <style>
         :root {
             --primary: #0B5FFF;
-            --primary-soft: #E7EFFF;
-            --secondary: #14B8A6;
-            --accent: #F59E0B;
-            --text-dark: #0F172A;
-            --text-body: #334155;
-            --text-light: #64748B;
+            --primary-dark: #0849C7;
+            --accent: #0D9488;
+            --text-main: #1E293B;
+            --text-muted: #64748B;
             --bg-white: #FFFFFF;
-            --bg-tint: #F8FAFF;
+            --bg-tint: #F8FAFC;
+            --bg-blue: #EFF6FF;
             --container-width: 1200px;
-            --radius: 20px;
-            --shadow: 0 10px 30px -5px rgba(11, 95, 255, 0.1), 0 4px 6px -2px rgba(11, 95, 255, 0.05);
-            --shadow-hover: 0 20px 40px -10px rgba(11, 95, 255, 0.15);
+            --radius-lg: 20px;
+            --radius-md: 12px;
+            --shadow: 0 10px 25px -5px rgba(11, 95, 255, 0.1), 0 8px 10px -6px rgba(11, 95, 255, 0.1);
+            --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
         * {
@@ -38,16 +38,25 @@
             font-family: 'Inter', sans-serif;
             font-size: 18px;
             line-height: 1.7;
-            color: var(--text-body);
+            color: var(--text-main);
             background-color: var(--bg-white);
             overflow-x: hidden;
         }
 
         h1, h2, h3, h4 {
             font-family: 'Plus Jakarta Sans', sans-serif;
-            color: var(--text-dark);
             font-weight: 700;
             line-height: 1.2;
+            color: var(--text-main);
+        }
+
+        a {
+            text-decoration: none;
+            transition: var(--transition);
+        }
+
+        ul {
+            list-style: none;
         }
 
         .container {
@@ -56,180 +65,147 @@
             padding: 0 24px;
         }
 
-        section {
+        .section-padding {
             padding: 96px 0;
         }
 
-        .section-tint {
-            background-color: var(--bg-tint);
+        @media (max-width: 900px) {
+            .section-padding { padding: 64px 0; }
         }
 
-        .section-header {
-            text-align: center;
-            max-width: 700px;
-            margin: 0 auto 64px auto;
-        }
-
-        .section-header h2 {
-            font-size: clamp(32px, 4vw, 48px);
-            margin-bottom: 16px;
-        }
-
-        .badge {
-            display: inline-block;
-            padding: 6px 16px;
-            background: var(--primary-soft);
-            color: var(--primary);
-            border-radius: 100px;
-            font-size: 14px;
-            font-weight: 600;
-            margin-bottom: 16px;
-            text-transform: uppercase;
-            letter-spacing: 1px;
-        }
-
-        /* Buttons */
         .btn {
             display: inline-flex;
             align-items: center;
             justify-content: center;
-            padding: 16px 32px;
+            padding: 14px 28px;
             border-radius: 12px;
             font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
+            font-size: 16px;
             cursor: pointer;
             border: none;
-            font-size: 16px;
+            transition: var(--transition);
         }
 
         .btn-primary {
             background-color: var(--primary);
             color: white;
-            box-shadow: 0 4px 14px 0 rgba(11, 95, 255, 0.3);
         }
 
         .btn-primary:hover {
-            background-color: #004ecc;
+            background-color: var(--primary-dark);
             transform: translateY(-2px);
-            box-shadow: 0 6px 20px rgba(11, 95, 255, 0.4);
+            box-shadow: 0 4px 12px rgba(11, 95, 255, 0.3);
         }
 
         .btn-outline {
             background-color: transparent;
-            border: 2px solid var(--primary);
-            color: var(--primary);
+            border: 2px solid #E2E8F0;
+            color: var(--text-main);
         }
 
         .btn-outline:hover {
-            background-color: var(--primary-soft);
+            border-color: var(--primary);
+            color: var(--primary);
         }
 
         /* Header */
         header {
             position: sticky;
             top: 0;
+            z-index: 1000;
             background: rgba(255, 255, 255, 0.9);
             backdrop-filter: blur(10px);
-            z-index: 1000;
-            border-bottom: 1px solid rgba(11, 95, 255, 0.1);
-            height: 80px;
-            display: flex;
-            align-items: center;
+            border-bottom: 1px solid #F1F5F9;
         }
 
-        .nav-wrapper {
+        .nav-container {
             display: flex;
-            justify-content: space-between;
             align-items: center;
-            width: 100%;
+            justify-content: space-between;
+            height: 80px;
         }
 
         .logo {
             display: flex;
             align-items: center;
             gap: 12px;
-            text-decoration: none;
-        }
-
-        .logo-icon {
-            width: 40px;
-            height: 40px;
-            background: var(--primary);
-            color: white;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            border-radius: 10px;
-            font-weight: 800;
-            font-size: 24px;
-        }
-
-        .logo-text {
             font-family: 'Plus Jakarta Sans', sans-serif;
             font-size: 22px;
             font-weight: 800;
-            color: var(--text-dark);
+            color: var(--text-main);
         }
 
-        nav ul {
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: var(--primary);
+            border-radius: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 24px;
+        }
+
+        .nav-links {
             display: flex;
             gap: 32px;
-            list-style: none;
         }
 
-        nav a {
-            text-decoration: none;
-            color: var(--text-body);
+        .nav-links a {
+            color: var(--text-muted);
             font-weight: 500;
             font-size: 16px;
-            transition: color 0.3s;
         }
 
-        nav a:hover {
+        .nav-links a:hover {
             color: var(--primary);
         }
 
-        /* Hero */
+        @media (max-width: 900px) {
+            .nav-links { display: none; }
+        }
+
+        /* Hero Section */
         .hero {
-            padding: 40px 0 96px 0;
-            min-height: 80vh;
+            padding-top: 60px;
+            padding-bottom: 96px;
+            background: linear-gradient(180deg, #FFFFFF 0%, #F1F7FF 100%);
+            min-height: 85vh;
             display: flex;
             align-items: center;
-            overflow: hidden;
         }
 
         .hero-grid {
             display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 64px;
+            grid-template-columns: 1.1fr 0.9fr;
             align-items: center;
-        }
-
-        .hero-content h1 {
-            font-size: clamp(40px, 5.5vw, 68px);
-            margin-bottom: 24px;
-            letter-spacing: -1px;
-        }
-
-        .hero-content p {
-            font-size: 20px;
-            color: var(--text-light);
-            margin-bottom: 40px;
-            max-width: 540px;
+            gap: 64px;
         }
 
         .rating-badge {
-            display: flex;
+            display: inline-flex;
             align-items: center;
             gap: 8px;
+            background: white;
+            padding: 8px 16px;
+            border-radius: 100px;
+            border: 1px solid #E2E8F0;
             margin-bottom: 24px;
+            font-size: 14px;
+            font-weight: 600;
         }
 
-        .stars {
-            color: var(--accent);
-            display: flex;
-            gap: 2px;
+        .hero-title {
+            font-size: clamp(40px, 5.5vw, 68px);
+            margin-bottom: 24px;
+            letter-spacing: -0.02em;
+        }
+
+        .hero-text {
+            color: var(--text-muted);
+            margin-bottom: 40px;
+            max-width: 540px;
         }
 
         .hero-btns {
@@ -237,19 +213,19 @@
             gap: 16px;
         }
 
-        .hero-image-side {
+        .hero-illustration {
             position: relative;
         }
 
-        .hero-illustration {
-            width: 100%;
-            height: auto;
+        .illustration-bg {
+            background: linear-gradient(135deg, #E0EBFF 0%, #FFFFFF 100%);
             border-radius: 40px;
-            background: linear-gradient(135deg, var(--primary-soft) 0%, #fff 100%);
-            padding: 40px;
+            width: 100%;
+            aspect-ratio: 1/1;
             display: flex;
-            justify-content: center;
             align-items: center;
+            justify-content: center;
+            overflow: hidden;
         }
 
         .floating-card {
@@ -261,220 +237,205 @@
             display: flex;
             align-items: center;
             gap: 12px;
-            animation: float 6s ease-in-out infinite;
+            animation: float 4s ease-in-out infinite;
         }
 
-        .fc-1 { top: 10%; right: -20px; animation-delay: 0s; }
-        .fc-2 { bottom: 15%; left: -20px; animation-delay: 3s; }
+        .card-1 { top: 15%; right: -20px; }
+        .card-2 { bottom: 15%; left: -20px; animation-delay: 2s; }
 
         @keyframes float {
             0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-20px); }
+            50% { transform: translateY(-10px); }
+        }
+
+        @media (max-width: 900px) {
+            .hero-grid { grid-template-columns: 1fr; text-align: center; }
+            .hero-text { margin-left: auto; margin-right: auto; }
+            .hero-btns { justify-content: center; flex-direction: column; }
+            .hero-illustration { margin-top: 48px; }
+            .card-1, .card-2 { position: static; margin: 10px auto; width: fit-content; }
         }
 
         /* Trust Strip */
         .trust-strip {
-            padding: 40px 0;
-            border-top: 1px solid #f0f0f0;
-            border-bottom: 1px solid #f0f0f0;
+            background: white;
+            padding: 32px 0;
+            border-bottom: 1px solid #F1F5F9;
         }
 
         .trust-grid {
             display: grid;
-            grid-template-columns: repeat(4, 1fr);
-            gap: 24px;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 40px;
         }
 
         .trust-item {
             display: flex;
             align-items: center;
-            gap: 12px;
-            font-weight: 600;
-            color: var(--text-light);
+            gap: 16px;
             font-size: 16px;
+            font-weight: 600;
         }
 
-        /* Cards & Features */
-        .features-grid {
+        .trust-icon {
+            width: 48px;
+            height: 48px;
+            background: var(--bg-blue);
+            color: var(--primary);
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        @media (max-width: 700px) {
+            .trust-grid { grid-template-columns: 1fr; gap: 24px; }
+        }
+
+        /* Services Section */
+        .section-header {
+            text-align: center;
+            max-width: 700px;
+            margin: 0 auto 64px;
+        }
+
+        .section-tag {
+            color: var(--primary);
+            text-transform: uppercase;
+            font-size: 14px;
+            font-weight: 700;
+            letter-spacing: 0.1em;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .section-title {
+            font-size: clamp(32px, 4vw, 48px);
+        }
+
+        .grid-3 {
             display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            grid-template-columns: repeat(3, 1fr);
             gap: 32px;
         }
 
         .card {
             background: white;
             padding: 40px;
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-            transition: all 0.3s ease;
-            height: 100%;
-            border: 1px solid rgba(11, 95, 255, 0.05);
+            border-radius: var(--radius-lg);
+            border: 1px solid #F1F5F9;
+            transition: var(--transition);
         }
 
         .card:hover {
-            transform: translateY(-10px);
-            box-shadow: var(--shadow-hover);
+            transform: translateY(-8px);
+            box-shadow: var(--shadow);
+            border-color: transparent;
         }
 
         .card-icon {
             width: 64px;
             height: 64px;
-            background: var(--primary-soft);
-            border-radius: 14px;
+            background: var(--bg-blue);
+            border-radius: 16px;
+            margin-bottom: 24px;
             display: flex;
             align-items: center;
             justify-content: center;
-            margin-bottom: 24px;
             color: var(--primary);
         }
 
-        .card h3 {
+        .card-title {
             margin-bottom: 16px;
             font-size: 22px;
         }
 
-        /* Meet the Doctor */
-        .doctor-box {
-            display: grid;
-            grid-template-columns: 1fr 1.2fr;
-            gap: 64px;
-            align-items: center;
-            background: white;
-            padding: 48px;
-            border-radius: 32px;
-            box-shadow: var(--shadow);
-        }
-
-        .doctor-info h3 {
-            font-size: 36px;
-            margin-bottom: 8px;
-        }
-
-        .doctor-tag {
-            color: var(--primary);
-            font-weight: 700;
-            margin-bottom: 24px;
-            display: block;
-        }
-
-        /* How it works */
-        .steps-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 40px;
-            position: relative;
-        }
-
-        .step-item {
-            text-align: center;
-            position: relative;
-            z-index: 1;
-        }
-
-        .step-number {
-            width: 50px;
-            height: 50px;
-            background: var(--primary);
-            color: white;
-            border-radius: 50%;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            margin: 0 auto 24px auto;
-            font-weight: 800;
-            font-size: 20px;
-            box-shadow: 0 0 0 8px var(--primary-soft);
-        }
-
-        /* Reviews */
-        .reviews-grid {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 24px;
-        }
-
-        .review-card {
-            padding: 32px;
-            background: var(--bg-white);
-            border-radius: var(--radius);
-            box-shadow: var(--shadow);
-        }
-
-        .review-text {
-            font-style: italic;
-            margin-bottom: 24px;
+        .card-desc {
+            color: var(--text-muted);
             font-size: 16px;
         }
 
-        .review-author {
-            display: flex;
-            align-items: center;
-            gap: 12px;
-            font-weight: 700;
+        @media (max-width: 900px) {
+            .grid-3 { grid-template-columns: 1fr; }
         }
 
-        .avatar-small {
-            width: 40px;
-            height: 40px;
-            background: var(--primary-soft);
-            border-radius: 50%;
-            display: flex;
+        /* Meet the Doctor */
+        .doctor-section {
+            background-color: var(--bg-tint);
+        }
+
+        .doctor-grid {
+            display: grid;
+            grid-template-columns: 0.8fr 1.2fr;
+            gap: 64px;
             align-items: center;
+        }
+
+        .doctor-img {
+            border-radius: 30px;
+            background: linear-gradient(45deg, var(--primary), var(--accent));
+            aspect-ratio: 4/5;
+            display: flex;
+            align-items: flex-end;
             justify-content: center;
-            color: var(--primary);
-            font-size: 14px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        @media (max-width: 900px) {
+            .doctor-grid { grid-template-columns: 1fr; }
+        }
+
+        /* Timings Section */
+        .timing-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 48px;
+            background: var(--primary);
+            border-radius: 32px;
+            padding: 64px;
+            color: white;
+        }
+
+        .timing-grid h2 { color: white; }
+        .timing-list { margin-top: 24px; }
+        .timing-row {
+            display: flex;
+            justify-content: space-between;
+            padding: 12px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.2);
+        }
+
+        @media (max-width: 900px) {
+            .timing-grid { grid-template-columns: 1fr; padding: 40px 24px; }
         }
 
         /* FAQ */
-        .faq-list {
-            max-width: 800px;
-            margin: 0 auto;
-        }
-
         .faq-item {
-            margin-bottom: 16px;
-            border: 1px solid #eef2f6;
-            border-radius: 12px;
-            padding: 24px;
-            background: white;
+            border-bottom: 1px solid #E2E8F0;
+            padding: 24px 0;
         }
-
-        .faq-item h4 {
-            font-size: 18px;
+        .faq-question {
+            font-weight: 700;
             margin-bottom: 8px;
-            color: var(--primary);
+            color: var(--text-main);
         }
 
-        /* Call to Action Band */
+        /* CTA Band */
         .cta-band {
             background: var(--primary);
             padding: 80px 0;
-            color: white;
             text-align: center;
-        }
-
-        .cta-band h2 {
             color: white;
-            font-size: clamp(32px, 4vw, 44px);
-            margin-bottom: 24px;
         }
-
-        .cta-band p {
-            font-size: 20px;
-            margin-bottom: 40px;
-            opacity: 0.9;
-        }
-
-        .cta-band .btn-white {
-            background: white;
-            color: var(--primary);
-        }
+        .cta-band h2 { color: white; margin-bottom: 24px; }
+        .cta-band p { margin-bottom: 40px; opacity: 0.9; }
 
         /* Footer */
         footer {
-            padding: 80px 0 40px 0;
-            background: var(--text-dark);
-            color: white;
+            background: #0F172A;
+            color: #94A3B8;
+            padding: 80px 0 40px;
         }
 
         .footer-grid {
@@ -484,102 +445,44 @@
             margin-bottom: 64px;
         }
 
-        .footer-logo {
-            margin-bottom: 24px;
-        }
+        .footer-logo { color: white; margin-bottom: 24px; }
+        .footer-title { color: white; margin-bottom: 24px; font-size: 18px; }
+        .footer-links li { margin-bottom: 12px; }
+        .footer-links a { color: #94A3B8; }
+        .footer-links a:hover { color: var(--primary); }
 
-        .footer-logo .logo-text {
-            color: white;
-        }
-
-        .footer-logo .logo-icon {
-            background: white;
-            color: var(--primary);
-        }
-
-        footer h4 {
-            color: white;
-            margin-bottom: 24px;
-            font-size: 18px;
-        }
-
-        footer ul {
-            list-style: none;
-        }
-
-        footer li {
-            margin-bottom: 12px;
-        }
-
-        footer a {
-            color: #94a3b8;
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-
-        footer a:hover {
-            color: white;
-        }
-
-        .footer-bottom {
-            padding-top: 40px;
-            border-top: 1px solid #334155;
+        .copyright {
+            padding-top: 32px;
+            border-top: 1px solid #1E293B;
             text-align: center;
-            color: #64748b;
             font-size: 14px;
         }
 
-        /* Mobile Adjustments */
         @media (max-width: 900px) {
-            .hero-grid, .doctor-box, .footer-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-image-side {
-                order: -1;
-                max-width: 500px;
-                margin: 0 auto;
-            }
-            .trust-grid, .steps-grid, .reviews-grid {
-                grid-template-columns: 1fr 1fr;
-            }
-            .nav-links, .btn-header {
-                display: none;
-            }
-            section {
-                padding: 64px 0;
-            }
+            .footer-grid { grid-template-columns: 1fr 1fr; }
         }
-
-        @media (max-width: 600px) {
-            .trust-grid, .steps-grid, .reviews-grid {
-                grid-template-columns: 1fr;
-            }
-            .hero-btns {
-                flex-direction: column;
-            }
-            .btn {
-                width: 100%;
-            }
+        @media (max-width: 500px) {
+            .footer-grid { grid-template-columns: 1fr; }
         }
     </style>
 </head>
 <body>
 
     <header>
-        <div class="container nav-wrapper">
+        <div class="container nav-container">
             <a href="#" class="logo">
-                <div class="logo-icon">T</div>
-                <span class="logo-text">Test Clinic</span>
+                <div class="logo-box">T</div>
+                Test Clinic
             </a>
             <nav class="nav-links">
-                <ul>
-                    <li><a href="#services">Services</a></li>
-                    <li><a href="#about">About</a></li>
-                    <li><a href="#reviews">Reviews</a></li>
-                    <li><a href="#faq">FAQ</a></li>
-                </ul>
+                <a href="#services">Services</a>
+                <a href="#why-us">Why Us</a>
+                <a href="#doctor">Dr. Test</a>
+                <a href="#timings">Timings</a>
+                <a href="#reviews">Reviews</a>
+                <a href="#faq">FAQ</a>
             </nav>
-            <a href="#contact" class="btn btn-primary btn-header">Book Appointment</a>
+            <a href="#contact" class="btn btn-primary">Book Appointment</a>
         </div>
     </header>
 
@@ -589,46 +492,44 @@
             <div class="container hero-grid">
                 <div class="hero-content">
                     <div class="rating-badge">
-                        <div class="stars">★★★★★</div>
-                        <span style="font-weight: 600; font-size: 14px;">4.5 Rating (120 Reviews)</span>
+                        <svg width="20" height="20" viewBox="0 0 24 24" fill="#FBBF24"><path d="M12 17.27L18.18 21l-1.64-7.03L22 9.24l-7.19-.61L12 2 9.19 8.63 2 9.24l5.46 4.73L5.82 21z"/></svg>
+                        4.5 Google rating from 120 reviews
                     </div>
-                    <h1>Compassionate Healthcare in Ahmedabad</h1>
-                    <p>Expert medical care for you and your family. Led by Dr. Test, we provide modern diagnostic and treatment services at CG Road.</p>
+                    <h1 class="hero-title">Expert Medical Care You Can Trust in Ahmedabad</h1>
+                    <p class="hero-text">Welcome to Test Clinic, where Dr. Test and our dedicated team provide personalized, compassionate healthcare in the heart of Navrangpura.</p>
                     <div class="hero-btns">
-                        <a href="#contact" class="btn btn-primary">Book an Appointment</a>
-                        <a href="#services" class="btn btn-outline">Explore Services</a>
+                        <a href="#contact" class="btn btn-primary">Book Consultation</a>
+                        <a href="#contact" class="btn btn-outline">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" style="margin-right: 8px;"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                            Get Directions
+                        </a>
                     </div>
                 </div>
-                <div class="hero-image-side">
-                    <div class="hero-illustration">
-                        <svg width="400" height="400" viewBox="0 0 400 400" fill="none" xmlns="http://www.w3.org/2000/svg">
-                            <circle cx="200" cy="200" r="180" fill="url(#paint0_linear)" fill-opacity="0.2"/>
-                            <rect x="130" y="100" width="140" height="200" rx="20" fill="white" stroke="#0B5FFF" stroke-width="8"/>
-                            <rect x="160" y="130" width="80" height="10" rx="5" fill="#E7EFFF"/>
-                            <rect x="160" y="150" width="80" height="10" rx="5" fill="#E7EFFF"/>
-                            <rect x="160" y="170" width="60" height="10" rx="5" fill="#E7EFFF"/>
-                            <circle cx="200" cy="240" r="25" fill="#14B8A6" fill-opacity="0.2"/>
-                            <path d="M200 225V255M185 240H215" stroke="#14B8A6" stroke-width="6" stroke-linecap="round"/>
+                <div class="hero-illustration">
+                    <div class="illustration-bg">
+                        <svg width="400" height="400" viewBox="0 0 400 400" fill="none">
+                            <circle cx="200" cy="200" r="150" fill="url(#paint0_linear)" fill-opacity="0.2"/>
+                            <path d="M120 200H280M200 120V280" stroke="#0B5FFF" stroke-width="40" stroke-linecap="round"/>
+                            <path d="M140 180C140 160 160 140 180 140H220C240 140 260 160 260 180V220C260 240 240 260 220 260H180C160 260 140 240 140 220V180Z" stroke="#0D9488" stroke-width="4" stroke-dasharray="8 8"/>
                             <defs>
-                                <linearGradient id="paint0_linear" x1="200" y1="20" x2="200" y2="380" gradientUnits="userSpaceOnUse">
-                                    <stop stop-color="#0B5FFF"/>
-                                    <stop offset="1" stop-color="#14B8A6"/>
+                                <linearGradient id="paint0_linear" x1="50" y1="50" x2="350" y2="350" gradientUnits="userSpaceOnUse">
+                                    <stop stop-color="#0B5FFF"/><stop offset="1" stop-color="#0D9488"/>
                                 </linearGradient>
                             </defs>
                         </svg>
                     </div>
-                    <div class="floating-card fc-1">
-                        <div class="card-icon" style="width:40px; height:40px; margin-bottom:0; background: #FFF9EB; color: #F59E0B;">★</div>
+                    <div class="floating-card card-1">
+                        <div class="trust-icon" style="width: 32px; height: 32px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg></div>
                         <div>
-                            <div style="font-weight: 800; font-size: 16px;">Top Rated</div>
-                            <div style="font-size: 12px; color: var(--text-light);">4.5 Google Rating</div>
+                            <div style="font-weight: 800; font-size: 14px;">4.5 Stars</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Patient Satisfaction</div>
                         </div>
                     </div>
-                    <div class="floating-card fc-2">
-                        <div class="card-icon" style="width:40px; height:40px; margin-bottom:0;">✓</div>
+                    <div class="floating-card card-2">
+                        <div class="trust-icon" style="width: 32px; height: 32px;"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"></path><polyline points="22 4 12 14.01 9 11.01"></polyline></svg></div>
                         <div>
-                            <div style="font-weight: 800; font-size: 16px;">Expert Care</div>
-                            <div style="font-size: 12px; color: var(--text-light);">Certified Staff</div>
+                            <div style="font-weight: 800; font-size: 14px;">Verified Care</div>
+                            <div style="font-size: 12px; color: var(--text-muted);">Trusted Professional</div>
                         </div>
                     </div>
                 </div>
@@ -636,193 +537,222 @@
         </section>
 
         <!-- Trust Strip -->
-        <div class="trust-strip">
+        <section class="trust-strip">
             <div class="container trust-grid">
                 <div class="trust-item">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
-                    ISO Certified
+                    <div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="11" width="18" height="11" rx="2" ry="2"></rect><path d="M7 11V7a5 5 0 0 1 10 0v4"></path></svg></div>
+                    Safe & Hygienic Environment
                 </div>
                 <div class="trust-item">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"><circle cx="12" cy="12" r="10"/><polyline points="12 6 12 12 16 14"/></svg>
-                    Minimal Wait Time
+                    <div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg></div>
+                    Advanced Diagnostic Tech
                 </div>
                 <div class="trust-item">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"><path d="M21 11.5a8.38 8.38 0 0 1-.9 3.8 8.5 8.5 0 0 1-7.6 4.7 8.38 8.38 0 0 1-3.8-.9L3 21l1.9-5.7a8.38 8.38 0 0 1-.9-3.8 8.5 8.5 0 0 1 4.7-7.6 8.38 8.38 0 0 1 3.8-.9h.5a8.48 8.48 0 0 1 8 8v.5z"/></svg>
-                    Expert Consulting
-                </div>
-                <div class="trust-item">
-                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" style="color: var(--primary)"><rect x="2" y="7" width="20" height="14" rx="2" ry="2"/><path d="M16 21V5a2 2 0 0 0-2-2h-4a2 2 0 0 0-2 2v16"/></svg>
-                    Modern Facility
+                    <div class="trust-icon"><svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><polyline points="12 6 12 12 16 14"></polyline></svg></div>
+                    Zero Waiting Time Policy
                 </div>
             </div>
-        </div>
+        </section>
 
         <!-- Services -->
-        <section id="services" class="section-tint">
+        <section id="services" class="section-padding">
             <div class="container">
                 <div class="section-header">
-                    <span class="badge">Our Expertise</span>
-                    <h2>Comprehensive Care</h2>
-                    <p>We offer a wide range of specialized healthcare services designed to meet the diverse needs of our patients in Navrangpura.</p>
+                    <span class="section-tag">Our Specialties</span>
+                    <h2 class="section-title">Comprehensive Healthcare Services</h2>
                 </div>
-                <div class="features-grid">
+                <div class="grid-3">
                     <div class="card">
                         <div class="card-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"></path></svg>
                         </div>
-                        <h3>General Medicine</h3>
-                        <p>Comprehensive health assessments, fever management, and routine wellness checkups for all ages.</p>
+                        <h3 class="card-title">General Checkup</h3>
+                        <p class="card-desc">Comprehensive physical examinations and health screenings to ensure your long-term wellness.</p>
                     </div>
                     <div class="card">
                         <div class="card-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M20.42 4.58a5.4 5.4 0 0 0-7.65 0l-.77.78-.77-.78a5.4 5.4 0 0 0-7.65 0C1.46 6.7 1.33 10.28 4 13l8 8 8-8c2.67-2.72 2.54-6.3.42-8.42z"/></svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4.5 12.5L10.5 18.5L22 7"></path></svg>
                         </div>
-                        <h3>Specialized Care</h3>
-                        <p>Targeted treatment plans for chronic conditions, lifestyle diseases, and preventive healthcare.</p>
+                        <h3 class="card-title">Specialized Care</h3>
+                        <p class="card-desc">Advanced treatment protocols for chronic conditions, managed by Dr. Test's expertise.</p>
                     </div>
                     <div class="card">
                         <div class="card-icon">
-                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
+                            <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="10"></circle><line x1="22" y1="12" x2="18" y2="12"></line><line x1="6" y1="12" x2="2" y2="12"></line><line x1="12" y1="6" x2="12" y2="2"></line><line x1="12" y1="22" x2="12" y2="18"></line></svg>
                         </div>
-                        <h3>Diagnostics</h3>
-                        <p>In-house blood tests and diagnostic screening with rapid reporting for effective treatment.</p>
+                        <h3 class="card-title">Diagnostics</h3>
+                        <p class="card-desc">In-house diagnostic services for fast and accurate clinical results when you need them most.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Why Choose Us -->
+        <section id="why-us" class="section-padding" style="background-color: var(--bg-blue);">
+            <div class="container">
+                <div class="section-header">
+                    <span class="section-tag">Why Choose Us</span>
+                    <h2 class="section-title">Patient-First Medical Excellence</h2>
+                </div>
+                <div class="grid-3">
+                    <div class="card" style="background: white; border: none;">
+                        <h3 style="font-size: 48px; color: var(--primary); margin-bottom: 16px;">15+</h3>
+                        <h4 class="card-title">Years Experience</h4>
+                        <p class="card-desc">Serving the Ahmedabad community with dedicated medical expertise and clinical excellence.</p>
+                    </div>
+                    <div class="card" style="background: white; border: none;">
+                        <h3 style="font-size: 48px; color: var(--primary); margin-bottom: 16px;">10k+</h3>
+                        <h4 class="card-title">Happy Patients</h4>
+                        <p class="card-desc">A legacy of trust and successful treatments across Navrangpura and beyond.</p>
+                    </div>
+                    <div class="card" style="background: white; border: none;">
+                        <h3 style="font-size: 48px; color: var(--primary); margin-bottom: 16px;">24/7</h3>
+                        <h4 class="card-title">Emergency Support</h4>
+                        <p class="card-desc">We are always reachable for our regular patients for any urgent medical advice.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Meet the Doctor -->
-        <section id="about">
-            <div class="container">
-                <div class="doctor-box">
-                    <div class="doctor-img">
-                        <svg viewBox="0 0 400 500" fill="none" xmlns="http://www.w3.org/2000/svg" style="border-radius: 20px; background: var(--primary-soft);">
-                            <rect width="400" height="500" fill="url(#grad2)" fill-opacity="0.3"/>
-                            <circle cx="200" cy="180" r="80" fill="white"/>
-                            <path d="M100 420C100 350 144.772 300 200 300C255.228 300 300 350 300 420V500H100V420Z" fill="white"/>
-                            <rect x="180" y="300" width="40" height="200" fill="var(--primary)" fill-opacity="0.1"/>
-                            <defs>
-                                <linearGradient id="grad2" x1="0" y1="0" x2="400" y2="500">
-                                    <stop stop-color="#0B5FFF"/>
-                                    <stop offset="1" stop-color="#14B8A6"/>
-                                </linearGradient>
-                            </defs>
-                        </svg>
-                    </div>
-                    <div class="doctor-info">
-                        <span class="doctor-tag">Chief Medical Officer</span>
-                        <h3>Dr. Test</h3>
-                        <p style="margin-bottom: 24px;">With years of clinical experience, Dr. Test is dedicated to providing evidence-based medical care to the Ahmedabad community. Our approach combines traditional empathy with modern medical technology.</p>
-                        <div style="display: grid; grid-template-columns: 1fr 1fr; gap: 24px; margin-bottom: 32px;">
-                            <div>
-                                <h4 style="font-size: 16px; margin-bottom: 8px;">Experience</h4>
-                                <p style="font-size: 15px;">15+ Years in Practice</p>
-                            </div>
-                            <div>
-                                <h4 style="font-size: 16px; margin-bottom: 8px;">Consultation</h4>
-                                <p style="font-size: 15px;">Mon - Sat</p>
-                            </div>
-                        </div>
-                        <a href="#contact" class="btn btn-primary">Book Consultation</a>
-                    </div>
+        <section id="doctor" class="section-padding">
+            <div class="container doctor-grid">
+                <div class="doctor-img">
+                    <svg width="100%" height="100%" viewBox="0 0 400 500" fill="none">
+                        <rect width="400" height="500" fill="url(#doc_grad)"/>
+                        <circle cx="200" cy="180" r="80" fill="white" fill-opacity="0.3"/>
+                        <path d="M100 450C100 380 144.772 320 200 320C255.228 320 300 380 300 450" stroke="white" stroke-width="20" stroke-linecap="round"/>
+                        <defs>
+                            <linearGradient id="doc_grad" x1="0" y1="0" x2="400" y2="500" gradientUnits="userSpaceOnUse">
+                                <stop stop-color="#0B5FFF"/><stop offset="1" stop-color="#0D9488"/>
+                            </linearGradient>
+                        </defs>
+                    </svg>
+                </div>
+                <div class="doctor-info">
+                    <span class="section-tag">Lead Physician</span>
+                    <h2 class="section-title">Meet Dr. Test</h2>
+                    <p style="margin-bottom: 24px;">Dr. Test is a renowned medical practitioner in Ahmedabad with a mission to provide high-quality healthcare that is accessible to everyone. With a patient-centric approach, Dr. Test ensures that every individual receives the attention and specific care they deserve.</p>
+                    <ul style="margin-bottom: 32px;">
+                        <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Gold Medalist in Internal Medicine
+                        </li>
+                        <li style="display: flex; align-items: center; gap: 12px; margin-bottom: 12px;">
+                            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="var(--accent)" stroke-width="3"><polyline points="20 6 9 17 4 12"></polyline></svg>
+                            Expert in Lifestyle Disease Management
+                        </li>
+                    </ul>
+                    <a href="#contact" class="btn btn-primary">Book an Appointment</a>
                 </div>
             </div>
         </section>
 
-        <!-- How Booking Works -->
-        <section class="section-tint">
+        <!-- Timings -->
+        <section id="timings" class="container" style="margin-bottom: 96px;">
+            <div class="timing-grid">
+                <div>
+                    <h2>Clinic Timings</h2>
+                    <p style="opacity: 0.8; margin-top: 16px;">We are located at CG Road, Navrangpura, Ahmedabad. Please check our weekly schedule below.</p>
+                    <div style="margin-top: 32px; display: flex; align-items: center; gap: 12px;">
+                        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0 1 18 0z"></path><circle cx="12" cy="10" r="3"></circle></svg>
+                        <span>CG Road, Navrangpura, Ahmedabad, 380009</span>
+                    </div>
+                </div>
+                <div class="timing-list">
+                    <div style="font-size: 14px; opacity: 0.7; margin-bottom: 8px;">(Sample Schedule)</div>
+                    <div class="timing-row"><span>Monday - Friday</span><span>9:00 AM - 7:00 PM</span></div>
+                    <div class="timing-row"><span>Saturday</span><span>9:00 AM - 2:00 PM</span></div>
+                    <div class="timing-row"><span>Sunday</span><span>Closed</span></div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Booking Process -->
+        <section class="section-padding" style="background: white;">
             <div class="container">
                 <div class="section-header">
-                    <h2>How it works</h2>
-                    <p>Booking your visit at Test Clinic is a simple 3-step process.</p>
+                    <span class="section-tag">Easy Booking</span>
+                    <h2 class="section-title">How It Works</h2>
                 </div>
-                <div class="steps-grid">
-                    <div class="step-item">
-                        <div class="step-number">1</div>
-                        <h3>Choose Service</h3>
-                        <p>Select the type of consultation or diagnostic test you require.</p>
+                <div class="grid-3" style="text-align: center;">
+                    <div>
+                        <div class="card-icon" style="margin: 0 auto 24px;">1</div>
+                        <h3>Request Appointment</h3>
+                        <p class="card-desc">Call us or use our online form to request your preferred slot.</p>
                     </div>
-                    <div class="step-item">
-                        <div class="step-number">2</div>
-                        <h3>Pick Time</h3>
-                        <p>Select a convenient slot during our clinic timings.</p>
+                    <div>
+                        <div class="card-icon" style="margin: 0 auto 24px;">2</div>
+                        <h3>Instant Confirmation</h3>
+                        <p class="card-desc">Our team will verify the timing and send you a confirmation text.</p>
                     </div>
-                    <div class="step-item">
-                        <div class="step-number">3</div>
-                        <h3>Confirmation</h3>
-                        <p>Receive an instant confirmation via SMS and Email.</p>
+                    <div>
+                        <div class="card-icon" style="margin: 0 auto 24px;">3</div>
+                        <h3>Visit Clinic</h3>
+                        <p class="card-desc">Walk into our clinic at CG Road and experience hassle-free care.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- Reviews -->
-        <section id="reviews">
+        <section id="reviews" class="section-padding doctor-section">
             <div class="container">
                 <div class="section-header">
-                    <span class="badge">Testimonials</span>
-                    <h2>What patients say</h2>
-                    <p>Join the 120+ happy patients who trust Test Clinic for their healthcare needs.</p>
+                    <span class="section-tag">Testimonials</span>
+                    <h2 class="section-title">What Our Patients Say</h2>
                 </div>
-                <div class="reviews-grid">
-                    <div class="review-card">
-                        <div class="stars" style="margin-bottom: 16px;">★★★★★</div>
-                        <p class="review-text">"Dr. Test was very patient and explained everything clearly. The clinic at CG Road is very clean and the staff is helpful."</p>
-                        <div class="review-author">
-                            <div class="avatar-small">A</div>
-                            <span>Amit P.</span>
-                        </div>
+                <div class="grid-3">
+                    <div class="card">
+                        <div style="color: #FBBF24; margin-bottom: 16px;">★★★★★</div>
+                        <p class="card-desc" style="font-style: italic; margin-bottom: 24px;">"Dr. Test is extremely patient and listens carefully. The clinic is very clean and the staff is professional. Highly recommended in Ahmedabad!"</p>
+                        <div style="font-weight: 700;">- Rajesh K.</div>
                     </div>
-                    <div class="review-card">
-                        <div class="stars" style="margin-bottom: 16px;">★★★★★</div>
-                        <p class="review-text">"Hardly any waiting time! I booked an appointment and was seen exactly on time. Best clinic experience in Ahmedabad."</p>
-                        <div class="review-author">
-                            <div class="avatar-small">R</div>
-                            <span>Riya S.</span>
-                        </div>
+                    <div class="card">
+                        <div style="color: #FBBF24; margin-bottom: 16px;">★★★★★</div>
+                        <p class="card-desc" style="font-style: italic; margin-bottom: 24px;">"I've been visiting Test Clinic for 2 years now. The zero-wait time policy is real and saves me so much time. Great diagnostic facilities."</p>
+                        <div style="font-weight: 700;">- Priya M.</div>
                     </div>
-                    <div class="review-card">
-                        <div class="stars" style="margin-bottom: 16px;">★★★★★</div>
-                        <p class="review-text">"Excellent medical care and very professional environment. Highly recommend Test Clinic for regular health checkups."</p>
-                        <div class="review-author">
-                            <div class="avatar-small">M</div>
-                            <span>Mehul K.</span>
-                        </div>
+                    <div class="card">
+                        <div style="color: #FBBF24; margin-bottom: 16px;">★★★★★</div>
+                        <p class="card-desc" style="font-style: italic; margin-bottom: 24px;">"Excellent experience. Dr. Test explained the diagnosis clearly without using too much medical jargon. One of the best clinics on CG Road."</p>
+                        <div style="font-weight: 700;">- Amit S.</div>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- FAQ -->
-        <section id="faq" class="section-tint">
+        <section id="faq" class="section-padding">
             <div class="container">
                 <div class="section-header">
-                    <h2>Frequently Asked Questions</h2>
+                    <span class="section-tag">Common Questions</span>
+                    <h2 class="section-title">Frequently Asked Questions</h2>
                 </div>
-                <div class="faq-list">
+                <div style="max-width: 800px; margin: 0 auto;">
                     <div class="faq-item">
-                        <h4>What are the clinic timings?</h4>
-                        <p>We are open Monday to Saturday, 9:00 AM to 7:00 PM. We are closed on Sundays.</p>
+                        <div class="faq-question">Do I need an appointment?</div>
+                        <p class="card-desc">While we accept walk-ins for emergencies, we recommend booking an appointment to ensure you are seen on time.</p>
                     </div>
                     <div class="faq-item">
-                        <h4>Do I need an appointment?</h4>
-                        <p>While we accept walk-ins, we recommend booking an appointment to ensure minimal waiting time.</p>
+                        <div class="faq-question">Are laboratory services available in-house?</div>
+                        <p class="card-desc">Yes, Test Clinic has basic diagnostic and blood collection facilities available on-site for your convenience.</p>
                     </div>
                     <div class="faq-item">
-                        <h4>Where is the clinic located?</h4>
-                        <p>We are conveniently located at CG Road, Navrangpura, Ahmedabad, near the main market area.</p>
+                        <div class="faq-question">Is there parking available?</div>
+                        <p class="card-desc">Yes, there is dedicated visitor parking available in the building complex at CG Road.</p>
                     </div>
                 </div>
             </div>
         </section>
 
         <!-- CTA Band -->
-        <section class="cta-band" id="contact">
+        <section id="contact" class="cta-band">
             <div class="container">
-                <h2>Take the first step to better health</h2>
-                <p>Book your appointment today and experience professional care.</p>
-                <div class="hero-btns" style="justify-content: center;">
-                    <a href="#" class="btn btn-white">Call Now</a>
+                <h2 class="hero-title" style="font-size: clamp(32px, 5vw, 48px);">Ready to Prioritize Your Health?</h2>
+                <p>Book your consultation with Dr. Test today and take the first step towards a healthier life.</p>
+                <div class="hero-btns">
+                    <a href="#" class="btn" style="background: white; color: var(--primary);">Call Now: +91 000 000 0000</a>
                     <a href="#" class="btn btn-outline" style="border-color: white; color: white;">Get Directions</a>
                 </div>
             </div>
@@ -830,47 +760,46 @@
     </main>
 
     <footer>
-        <div class="container">
-            <div class="footer-grid">
-                <div>
-                    <a href="#" class="logo footer-logo">
-                        <div class="logo-icon">T</div>
-                        <span class="logo-text">Test Clinic</span>
-                    </a>
-                    <p style="color: #94a3b8; font-size: 16px;">Providing premium healthcare services with a focus on patient comfort and medical excellence in Ahmedabad.</p>
+        <div class="container footer-grid">
+            <div>
+                <div class="logo footer-logo">
+                    <div class="logo-box">T</div>
+                    Test Clinic
                 </div>
-                <div>
-                    <h4>Quick Links</h4>
-                    <ul>
-                        <li><a href="#services">Services</a></li>
-                        <li><a href="#about">Meet Dr. Test</a></li>
-                        <li><a href="#reviews">Patient Reviews</a></li>
-                        <li><a href="#faq">FAQs</a></li>
-                    </ul>
-                </div>
-                <div>
-                    <h4>Clinic Timings</h4>
-                    <p style="color: #94a3b8; font-size: 15px; margin-bottom: 8px;">Mon-Sat: 9:00 AM - 7:00 PM</p>
-                    <p style="color: #94a3b8; font-size: 15px;">Sun: Closed</p>
-                    <p style="font-size: 12px; color: #64748b; margin-top: 12px;">(Sample timings)</p>
-                </div>
-                <div>
-                    <h4>Contact Us</h4>
-                    <p style="color: #94a3b8; font-size: 15px; margin-bottom: 16px;">
-                        CG Road, Navrangpura,<br>
-                        Ahmedabad, Gujarat 380009,<br>
-                        India
-                    </p>
-                    <div style="display: flex; gap: 16px;">
-                        <a href="#" class="btn btn-primary" style="padding: 10px 20px; font-size: 14px;">Call Now</a>
-                    </div>
+                <p>Expert healthcare services in the heart of Ahmedabad. Committed to medical excellence and patient well-being.</p>
+            </div>
+            <div>
+                <h4 class="footer-title">Quick Links</h4>
+                <ul class="footer-links">
+                    <li><a href="#services">Services</a></li>
+                    <li><a href="#why-us">Why Us</a></li>
+                    <li><a href="#doctor">Meet Dr. Test</a></li>
+                    <li><a href="#faq">FAQs</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Our Services</h4>
+                <ul class="footer-links">
+                    <li><a href="#">General Medicine</a></li>
+                    <li><a href="#">Health Checkups</a></li>
+                    <li><a href="#">Diagnostics</a></li>
+                    <li><a href="#">Consultations</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="footer-title">Contact</h4>
+                <p style="margin-bottom: 12px;">CG Road, Navrangpura,<br>Ahmedabad, Gujarat 380009</p>
+                <p>Mon-Sat: 9AM - 7PM</p>
+                <div style="display: flex; gap: 16px; margin-top: 24px;">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M24 4.56v15c0 1.1-.9 2-2 2H2c-1.1 0-2-.9-2-2v-15c0-1.1.9-2 2-2h20c1.1 0 2 .9 2 2zM22 4.5L12 11 2 4.5v15l20 0v-15z"/></svg>
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="currentColor"><path d="M20 10.999c0 1.937-.764 3.756-2.074 5.062L12 21.973l-5.926-5.912C4.764 14.755 4 12.936 4 10.999 4 6.58 7.581 3 12 3s8 3.58 8 7.999zM12 13a2 2 0 1 0 0-4 2 2 0 0 0 0 4z"/></svg>
                 </div>
             </div>
-            <div class="footer-bottom">
-                &copy; 2023 Test Clinic. All rights reserved. Designed for excellence.
-            </div>
+        </div>
+        <div class="container copyright">
+            &copy; 2023 Test Clinic Ahmedabad. All rights reserved. Professional sample website design.
         </div>
     </footer>
 
 </body>
-</html>
+</html></html>
